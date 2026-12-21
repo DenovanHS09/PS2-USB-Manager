@@ -10,7 +10,8 @@
 ## Etapa 1 — Núcleo OPL por USB
 
 - [ ] Lector ISO9660 seguro y extracción de SYSTEM.CNF / BOOT2.
-- [x] Lectura estructural de ul.cfg en modo solo lectura (registros de 64 bytes, campos, medios, cola truncada y advertencias).\n- [ ] Vectores independientes del checksum OPL y verificación de nombres/secuencia de partes.
+- [x] Lectura estructural de ul.cfg en modo solo lectura (registros de 64 bytes, campos, medios, cola truncada y advertencias).
+- [ ] Vectores independientes del checksum OPL y verificación de nombres/secuencia de partes.
 - [x] Diagnóstico inicial de bibliotecas OPL, identificación BOOT2 y detección de nombres/IDs ISO duplicados (solo lectura).
 - [ ] Instalación ISO a USBExtreme/OPL con división correcta, progreso y cancelación.
 - [x] Comprobación previa de ISO, sistema de archivos y espacio libre (solo lectura; escritura bloqueada hasta validar ul.cfg y las partes).
