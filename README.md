@@ -15,7 +15,7 @@ Crear una alternativa moderna a USBUtil, implementada desde cero y con operacion
 - Inspección de imágenes ISO y lectura de SYSTEM.CNF / identificadores de juego.
 - Gestión validada de ul.cfg y formato USBExtreme/OPL.
 - Instalación y división de imágenes para OPL, con progreso y cancelación segura.
-- Exploración de unidades y diagnóstico de bibliotecas.
+- Exploración de unidades y diagnóstico de bibliotecas OPL en modo de solo lectura.
 - Recuperación, verificación de integridad y registro de operaciones.
 - Copias de seguridad antes de cambios destructivos.
 

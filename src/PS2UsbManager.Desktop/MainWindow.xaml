@@ -64,6 +64,28 @@
           <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#AAB8C8" Margin="2,12,2,0" Text="Detección física mediante metadatos WMI de Windows. La presencia del dispositivo no implica compatibilidad OPL. Operación estrictamente de solo lectura."/>
         </Grid>
       </TabItem>
+      <TabItem Header="Diagnóstico OPL">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Selecciona la raíz de la unidad USB o de la carpeta OPL. El análisis no modifica archivos." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="0,0,0,10"/>
+          <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Examinar…" Click="BrowseOplRoot_Click" Padding="14,9" Background="#344457" Foreground="#F2F5F8" BorderThickness="0" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="Analizar estructura" Click="InspectOpl_Click" Padding="14,9" Background="#24C6D9" Foreground="#101923" BorderThickness="0"/>
+            <TextBox x:Name="OplRootText" VerticalContentAlignment="Center" Padding="8,5" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457" Text=""/>
+          </DockPanel>
+          <Border Grid.Row="2" Background="#182330" CornerRadius="8" Padding="8">
+            <ListView x:Name="OplDiagnosticList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0">
+              <ListView.View><GridView>
+                <GridViewColumn Header="Tipo" DisplayMemberBinding="{Binding Category}" Width="125"/>
+                <GridViewColumn Header="Elemento" DisplayMemberBinding="{Binding Name}" Width="220"/>
+                <GridViewColumn Header="Estado" DisplayMemberBinding="{Binding Status}" Width="180"/>
+                <GridViewColumn Header="Detalle" DisplayMemberBinding="{Binding Details}" Width="480"/>
+              </GridView></ListView.View>
+            </ListView>
+          </Border>
+          <TextBlock x:Name="OplSummaryText" Grid.Row="3" Text="Aún no se ha ejecutado el diagnóstico." Foreground="#24C6D9" TextWrapping="Wrap" Margin="2,12,2,0"/>
+        </Grid>
+      </TabItem>
     </TabControl>
     <TextBlock x:Name="StatusText" Grid.Row="2" Text="Abre una ISO o inspecciona las unidades extraíbles. Todas las operaciones de esta versión son de lectura, salvo la extracción explícita de archivos ISO." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="2,12,2,0"/>
   </Grid>

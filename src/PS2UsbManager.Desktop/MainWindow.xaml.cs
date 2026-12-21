@@ -5,6 +5,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Threading.Tasks;
+using WinForms = System.Windows.Forms;
 
 namespace PS2UsbManager.Desktop
 {
@@ -93,6 +94,43 @@ namespace PS2UsbManager.Desktop
             catch (Exception ex)
             {
                 MessageBox.Show(this, ex.Message, "Error de extracción", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+
+        private void BrowseOplRoot_Click(object sender, RoutedEventArgs e)
+        {
+            using (var dialog = new WinForms.FolderBrowserDialog())
+            {
+                dialog.Description = "Selecciona la raíz de la unidad USB o de la carpeta OPL";
+                dialog.ShowNewFolderButton = false;
+                if (dialog.ShowDialog() == WinForms.DialogResult.OK)
+                    OplRootText.Text = dialog.SelectedPath;
+            }
+        }
+
+        private async void InspectOpl_Click(object sender, RoutedEventArgs e)
+        {
+            string root = OplRootText.Text;
+            if (String.IsNullOrWhiteSpace(root))
+            {
+                MessageBox.Show(this, "Selecciona primero la raíz de la unidad o carpeta OPL.", "Diagnóstico OPL", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            OplSummaryText.Text = "Analizando estructura OPL…";
+            OplDiagnosticList.ItemsSource = null;
+            try
+            {
+                OplDiagnosticReport report = await Task.Run(() => new OplUsbLayoutInspector().Inspect(root));
+                OplDiagnosticList.ItemsSource = report.Items;
+                OplSummaryText.Text = report.Summary + " · Solo lectura.";
+                StatusText.Text = "Diagnóstico OPL completado. No se modificó ningún archivo.";
+            }
+            catch (Exception ex)
+            {
+                OplSummaryText.Text = "No se pudo completar el diagnóstico: " + ex.Message;
+                StatusText.Text = "Diagnóstico OPL fallido. No se modificó ningún archivo.";
             }
         }
 
