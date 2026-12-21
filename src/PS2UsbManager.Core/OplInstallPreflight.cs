@@ -16,7 +16,7 @@ namespace PS2UsbManager.Core
         public bool TargetAvailable { get; internal set; }
         public bool Fat32Compatible { get; internal set; }
         public bool HasEnoughSpace { get; internal set; }
-        public bool CanInstall { get { return SourceValid && TargetAvailable && Fat32Compatible && HasEnoughSpace && false; } }
+        public bool CanInstall { get { return false; } }
         public IList<string> Checks { get; internal set; }
         public string Summary { get; internal set; }
     }
