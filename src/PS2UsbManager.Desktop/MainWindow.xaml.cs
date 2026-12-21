@@ -2,7 +2,6 @@ using Microsoft.Win32;
 using PS2UsbManager.Core;
 using System;
 using System.IO;
-using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
@@ -14,7 +13,11 @@ namespace PS2UsbManager.Desktop
         private string _currentDirectory = String.Empty;
         private string _imagePath;
 
-        public MainWindow() { InitializeComponent(); }
+        public MainWindow()
+        {
+            InitializeComponent();
+            RefreshDrives();
+        }
 
         private void OpenIso_Click(object sender, RoutedEventArgs e)
         {
@@ -88,6 +91,21 @@ namespace PS2UsbManager.Desktop
             catch (Exception ex)
             {
                 MessageBox.Show(this, ex.Message, "Error de extracción", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void RefreshDrives_Click(object sender, RoutedEventArgs e) { RefreshDrives(); }
+
+        private void RefreshDrives()
+        {
+            try
+            {
+                DriveList.ItemsSource = new RemovableDriveScanner().Scan();
+                StatusText.Text = "Inspección completada. No se ha escrito ni cambiado nada en las unidades.";
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "No se pudieron inspeccionar las unidades: " + ex.Message;
             }
         }
     }
