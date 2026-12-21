@@ -1,0 +1,19 @@
+name: Windows build and tests
+on:
+  push:
+    branches: [ main, 'core/**' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+jobs:
+  build-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Restore packages
+        run: nuget restore PS2UsbManager.sln
+      - name: Build
+        run: msbuild PS2UsbManager.sln /m /p:Configuration=Release /verbosity:minimal
+      - name: Test
+        run: vstest.console.exe tests\PS2UsbManager.Tests\bin\Release\PS2UsbManager.Tests.dll
