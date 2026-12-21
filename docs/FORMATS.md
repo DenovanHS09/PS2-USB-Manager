@@ -18,7 +18,11 @@ No se escribirá ni reparará ul.cfg en una unidad real hasta disponer de:
 - pruebas de entradas truncadas, duplicadas y malformadas;
 - verificación de compatibilidad con versiones de OPL objetivo.
 
-## Preparación previa de instalación\n\nLa aplicación puede comprobar en modo de solo lectura que la ISO supera la inspección ISO9660, que la carpeta de destino existe, que la unidad está disponible, que el sistema de archivos es FAT32 y que el espacio libre bruto alcanza el tamaño de la ISO. Esta comprobación no reserva espacio, no crea carpetas y no garantiza que la instalación vaya a caber después de dividir archivos o crear índices. La escritura permanece bloqueada hasta validar la especificación completa de `ul.cfg` y las convenciones de nombres/partes.\n\n## FAT32 y archivos grandes
+## Preparación previa de instalación
+
+La aplicación puede comprobar en modo de solo lectura que la ISO supera la inspección ISO9660, que la carpeta de destino existe, que la unidad está disponible, que el sistema de archivos es FAT32 y que el espacio libre bruto alcanza el tamaño de la ISO. Esta comprobación no reserva espacio, no crea carpetas y no garantiza que la instalación vaya a caber después de dividir archivos o crear índices. La escritura permanece bloqueada hasta validar la especificación completa de `ul.cfg` y las convenciones de nombres/partes.
+
+## FAT32 y archivos grandes
 
 FAT32 limita el tamaño individual de archivo a menos de 4 GiB. El flujo USBExtreme divide imágenes en partes para evitar ese límite. La implementación deberá respetar los tamaños y convenciones exactos del formato; no basta con dividir un archivo en fragmentos arbitrarios.
 
