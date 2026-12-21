@@ -27,15 +27,15 @@ Los registros se concatenan sin cabecera global: el tamaño debe ser múltiplo d
 
 El patrón documentado en el código de OPL es ul.{CRC32-8HEX}.{STARTUP}.{PART}. OPL genera las rutas con el checksum del nombre del juego, el identificador de arranque y un índice de parte hexadecimal de dos dígitos. El instalador de PC iso2opl crea partes de hasta **1 GiB** y escribe los registros ul.cfg con medio 0x12 o 0x14.
 
-**Pendiente de cierre:** no se implementa aún la generación del checksum. Hay implementaciones históricas de CRC en las herramientas de PC y una función USBA_crc32 en OPL; antes de escribir archivos debemos comparar sus resultados con vectores independientes y muestras conocidas. También se deben probar índices de parte, secuencias incompletas y duplicados. La extensión de archivo y la convención exacta deben verificarse por versión de herramienta.
+**Checksum confirmado:** USBA_crc32 usa una tabla MSB-first con polinomio 0x04C11DB7, tabla invertida y una condición de desplazamiento no equivalente al CRC-32 convencional. El cálculo procesa el terminador NUL del nombre. Se han contrastado vectores dorados con una compilación GCC de la función C upstream, incluyendo un nombre de exactamente 32 caracteres. UsbAdvanceChecksum implementa el algoritmo de forma independiente y genera ul.{CRC8}.{STARTUP}.{PART} con checksum hexadecimal mayúsculo e índice hexadecimal minúsculo.\n\n**Pendiente de cierre:** comprobar con muestras reales de USBUtil/OPL la secuencia física de partes, variantes de nombre, archivos ausentes, duplicados y tamaños. La generación de nombres ya está cubierta por vectores sintéticos, pero no se habilita la escritura.
 
 ### Seguridad de lectura
 
-UsbExtremeConfigReader analiza registros de 64 bytes sin abrir el archivo para escritura. Comprueba firma, nombre, identificador de arranque, cantidad de partes y tipo de medio; informa bytes finales truncados y advertencias del relleno reservado. No calcula todavía tamaños de juego, no valida nombres físicos de partes y no modifica ul.cfg.
+UsbExtremeConfigReader analiza registros de 64 bytes sin abrir el archivo para escritura. Comprueba firma, nombre, identificador de arranque, cantidad de partes y tipo de medio; informa bytes finales truncados y advertencias del relleno reservado. El checksum y la convención de nombre pueden calcularse de forma aislada, pero el diagnóstico todavía no valida los archivos físicos de partes ni modifica ul.cfg.
 
 No se escribirá ni reparará ul.cfg en una unidad real hasta disponer de:
 - vectores binarios publicados y reproducibles;
-- comparación del checksum con implementaciones independientes;
+- comparación adicional del checksum y los nombres con muestras reales de USBUtil/OPL;
 - pruebas de ida y vuelta con muestras de OPL/USBUtil;
 - pruebas de entradas truncadas, duplicadas y malformadas;
 - verificación de compatibilidad con versiones objetivo de OPL.
