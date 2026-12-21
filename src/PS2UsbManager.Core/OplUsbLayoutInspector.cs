@@ -14,7 +14,7 @@ namespace PS2UsbManager.Core
   public int UlConfigRecords {get;internal set;} public int UlConfigInvalidRecords {get;internal set;} public int UlConfigTrailingBytes {get;internal set;} public int UlConfigWarnings {get;internal set;}
   public string Summary {get { return string.Format("ISO detectadas: {0} · ISO válidas: {1} · ISO con errores: {2} · nombres repetidos: {3} · IDs de juego repetidos: {4} · archivos ul.*: {5} · ul.cfg: {6}",IsoFilesFound,ValidIsoFiles,InvalidIsoFiles,DuplicateIsoNames,DuplicateGameIds,UsbExtremeFilesFound,HasUlConfig?UlConfigLength.ToString("N0")+" bytes · registros: "+UlConfigRecords+" · inválidos: "+UlConfigInvalidRecords:"no encontrado"); } }
  }
- /// <summary>Inspección OPL de solo lectura. No interpreta ul.cfg ni las partes USBExtreme.</summary>
+ /// <summary>Inspección OPL de solo lectura. Analiza ul.cfg estructuralmente, pero no interpreta ni modifica las partes USBExtreme.</summary>
  public sealed class OplUsbLayoutInspector
  {
   private static readonly string[] KnownFolders={"CD","DVD","ART","CFG","CHT","LNG","THM","VMC"};
