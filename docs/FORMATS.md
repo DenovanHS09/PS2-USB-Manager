@@ -27,7 +27,9 @@ Los registros se concatenan sin cabecera global: el tamaño debe ser múltiplo d
 
 El patrón documentado en el código de OPL es ul.{CRC32-8HEX}.{STARTUP}.{PART}. OPL genera las rutas con el checksum del nombre del juego, el identificador de arranque y un índice de parte hexadecimal de dos dígitos. El instalador de PC iso2opl crea partes de hasta **1 GiB** y escribe los registros ul.cfg con medio 0x12 o 0x14.
 
-**Checksum confirmado:** USBA_crc32 usa una tabla MSB-first con polinomio 0x04C11DB7, tabla invertida y una condición de desplazamiento no equivalente al CRC-32 convencional. El cálculo procesa el terminador NUL del nombre. Se han contrastado vectores dorados con una compilación GCC de la función C upstream, incluyendo un nombre de exactamente 32 caracteres. UsbAdvanceChecksum implementa el algoritmo de forma independiente y genera ul.{CRC8}.{STARTUP}.{PART} con checksum hexadecimal mayúsculo e índice hexadecimal minúsculo.\n\n**Pendiente de cierre:** comprobar con muestras reales de USBUtil/OPL la secuencia física de partes, variantes de nombre, archivos ausentes, duplicados y tamaños. La generación de nombres ya está cubierta por vectores sintéticos, pero no se habilita la escritura.
+**Checksum confirmado:** USBA_crc32 usa una tabla MSB-first con polinomio 0x04C11DB7, tabla invertida y una condición de desplazamiento no equivalente al CRC-32 convencional. El cálculo procesa el terminador NUL del nombre. Se han contrastado vectores dorados con una compilación GCC de la función C upstream, incluyendo un nombre de exactamente 32 caracteres. UsbAdvanceChecksum implementa el algoritmo de forma independiente y genera ul.{CRC8}.{STARTUP}.{PART} con checksum hexadecimal mayúsculo e índice hexadecimal minúsculo.
+
+**Pendiente de cierre:** comprobar con muestras reales de USBUtil/OPL la secuencia física de partes, variantes de nombre, archivos ausentes, duplicados y tamaños. La generación de nombres ya está cubierta por vectores sintéticos, pero no se habilita la escritura.
 
 ### Seguridad de lectura
 
