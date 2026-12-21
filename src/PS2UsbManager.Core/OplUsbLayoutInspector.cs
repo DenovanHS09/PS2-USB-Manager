@@ -11,9 +11,10 @@ namespace PS2UsbManager.Core
   public int IsoFilesFound {get;internal set;} public int ValidIsoFiles {get;internal set;} public int InvalidIsoFiles {get;internal set;}
   public int UsbExtremeFilesFound {get;internal set;} public int DuplicateIsoNames {get;internal set;} public int DuplicateGameIds {get;internal set;}
   public bool HasUlConfig {get;internal set;} public long UlConfigLength {get;internal set;}
-  public string Summary {get { return string.Format("ISO detectadas: {0} · ISO válidas: {1} · ISO con errores: {2} · nombres repetidos: {3} · IDs de juego repetidos: {4} · archivos ul.*: {5} · ul.cfg: {6}",IsoFilesFound,ValidIsoFiles,InvalidIsoFiles,DuplicateIsoNames,DuplicateGameIds,UsbExtremeFilesFound,HasUlConfig?UlConfigLength.ToString("N0")+" bytes (sin interpretar)":"no encontrado"); } }
+  public int UlConfigRecords {get;internal set;} public int UlConfigInvalidRecords {get;internal set;} public int UlConfigTrailingBytes {get;internal set;} public int UlConfigWarnings {get;internal set;}
+  public string Summary {get { return string.Format("ISO detectadas: {0} · ISO válidas: {1} · ISO con errores: {2} · nombres repetidos: {3} · IDs de juego repetidos: {4} · archivos ul.*: {5} · ul.cfg: {6}",IsoFilesFound,ValidIsoFiles,InvalidIsoFiles,DuplicateIsoNames,DuplicateGameIds,UsbExtremeFilesFound,HasUlConfig?UlConfigLength.ToString("N0")+" bytes · registros: "+UlConfigRecords+" · inválidos: "+UlConfigInvalidRecords:"no encontrado"); } }
  }
- /// <summary>Inspección OPL de solo lectura. No interpreta ul.cfg ni las partes USBExtreme.</summary>
+ /// <summary>Inspección OPL de solo lectura. Analiza ul.cfg estructuralmente, pero no interpreta ni modifica las partes USBExtreme.</summary>
  public sealed class OplUsbLayoutInspector
  {
   private static readonly string[] KnownFolders={"CD","DVD","ART","CFG","CHT","LNG","THM","VMC"};
@@ -25,7 +26,21 @@ namespace PS2UsbManager.Core
    var items=new List<OplDiagnosticItem>();var isoEntries=new List<IsoEntry>();var report=new OplDiagnosticReport{RootPath=root,Items=items};
    foreach(string folder in KnownFolders){bool exists=Directory.Exists(Path.Combine(root,folder));items.Add(new OplDiagnosticItem{Category="Carpeta",Name=folder,Status=exists?"Encontrada":(folder=="CD"||folder=="DVD"?"No encontrada":"Opcional"),Details=exists?"Directorio presente en la raíz.":(folder=="CD"||folder=="DVD"?"No se encontró el directorio de imágenes de esta categoría.":"No es obligatoria para el diagnóstico básico.")});}
    string cfg=Path.Combine(root,"ul.cfg");report.HasUlConfig=File.Exists(cfg);
-   if(report.HasUlConfig){report.UlConfigLength=new FileInfo(cfg).Length;items.Add(new OplDiagnosticItem{Category="Índice",Name="ul.cfg",Status="Encontrado · no interpretado",Details=report.UlConfigLength.ToString("N0")+" bytes. El formato binario aún no está validado; el archivo no se ha leído ni modificado."});}
+   if(report.HasUlConfig){
+    report.UlConfigLength=new FileInfo(cfg).Length;
+    try {
+     var parsed=new UsbExtremeConfigReader().Read(cfg);
+     report.UlConfigRecords=parsed.Records.Count;
+     report.UlConfigInvalidRecords=parsed.InvalidRecords;
+     report.UlConfigTrailingBytes=parsed.TrailingBytes;
+     report.UlConfigWarnings=parsed.WarningCount;
+     string status=parsed.IsStructurallyValid?"Analizado · solo lectura":"Revisión necesaria · solo lectura";
+     string details=parsed.Records.Count+" registros completos de 64 bytes; "+parsed.InvalidRecords+" registros inválidos; "+parsed.TrailingBytes+" bytes sobrantes; "+parsed.WarningCount+" advertencias de relleno. El índice no se modificó.";
+     items.Add(new OplDiagnosticItem{Category="Índice",Name="ul.cfg",Status=status,Details=details});
+    } catch(Exception ex) when(ex is IOException||ex is UnauthorizedAccessException||ex is ArgumentException) {
+     items.Add(new OplDiagnosticItem{Category="Índice",Name="ul.cfg",Status="No se pudo leer",Details=ex.Message+" El archivo no se modificó."});
+    }
+   }
    else items.Add(new OplDiagnosticItem{Category="Índice",Name="ul.cfg",Status="No encontrado",Details="No se encontró el índice USBExtreme en la raíz. Esto no descarta una estructura basada en carpetas."});
    foreach(string file in Directory.EnumerateFiles(root,"ul.*",SearchOption.TopDirectoryOnly)){report.UsbExtremeFilesFound++;var fi=new FileInfo(file);items.Add(new OplDiagnosticItem{Category="Archivo USBExtreme",Name=fi.Name,Status="Detectado · no interpretado",Details=fi.Length.ToString("N0")+" bytes. No se valida el contenido ni la secuencia de partes."});}
    var reader=new Iso9660Reader();
