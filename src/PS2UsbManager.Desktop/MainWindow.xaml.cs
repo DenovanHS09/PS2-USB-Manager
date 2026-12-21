@@ -5,6 +5,8 @@ using System.IO;
 using System.Windows;
 using System.Windows.Input;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Linq;
 using WinForms = System.Windows.Forms;
 
 namespace PS2UsbManager.Desktop
@@ -15,6 +17,7 @@ namespace PS2UsbManager.Desktop
         private string _currentDirectory = String.Empty;
         private string _imagePath;
         private OplDiagnosticReport _lastOplReport;
+        private IList<GameLibraryEntry> _gameLibrary = new List<GameLibraryEntry>();
 
         public MainWindow()
         {
@@ -98,6 +101,71 @@ namespace PS2UsbManager.Desktop
             }
         }
 
+
+        private void BrowseLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            using (var dialog = new WinForms.FolderBrowserDialog())
+            {
+                dialog.Description = "Selecciona la raíz de la biblioteca OPL";
+                dialog.ShowNewFolderButton = false;
+                if (dialog.ShowDialog() == WinForms.DialogResult.OK) LibraryRootText.Text = dialog.SelectedPath;
+            }
+        }
+
+        private async void ScanLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            string root = LibraryRootText.Text;
+            if (String.IsNullOrWhiteSpace(root))
+            {
+                MessageBox.Show(this, "Selecciona la raíz de la biblioteca OPL.", "Biblioteca de juegos", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+            LibrarySummaryText.Text = "Leyendo imágenes ISO…";
+            try
+            {
+                var items = await Task.Run(() => new GameLibraryCatalog().Scan(root));
+                _gameLibrary = items;
+                ApplyLibraryFilter();
+                StatusText.Text = "Catálogo actualizado. Se inspeccionaron ISO sin modificar los archivos originales.";
+            }
+            catch (Exception ex)
+            {
+                LibrarySummaryText.Text = "No se pudo leer la biblioteca: " + ex.Message;
+                StatusText.Text = "Error al actualizar el catálogo.";
+            }
+        }
+
+        private void LibrarySearch_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (GameLibraryList != null) ApplyLibraryFilter();
+        }
+
+        private void LibraryFilter_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            if (GameLibraryList != null) ApplyLibraryFilter();
+        }
+
+        private void ApplyLibraryFilter()
+        {
+            string folder = (LibraryFolderFilter.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content as string ?? "Todas";
+            string status = (LibraryStatusFilter.SelectedItem as System.Windows.Controls.ComboBoxItem)?.Content as string ?? "Todos";
+            var filtered = new GameLibraryCatalog().Filter(_gameLibrary, LibrarySearchText.Text, folder, status);
+            GameLibraryList.ItemsSource = filtered;
+            LibrarySummaryText.Text = String.Format("Juegos/ISO encontrados: {0} · Mostrados: {1} · Errores: {2} · Duplicados: {3}", _gameLibrary.Count, filtered.Count, _gameLibrary.Count(x => x.Status.StartsWith("No validada", StringComparison.Ordinal)), _gameLibrary.Count(x => x.Status.IndexOf("repetido", StringComparison.OrdinalIgnoreCase) >= 0));
+        }
+
+        private void ExportLibrary_Click(object sender, RoutedEventArgs e)
+        {
+            if (_gameLibrary.Count == 0) return;
+            var dialog = new SaveFileDialog { FileName = "biblioteca-juegos.csv", Filter = "Informe CSV (*.csv)|*.csv", DefaultExt = ".csv", AddExtension = true, OverwritePrompt = true };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                File.WriteAllText(dialog.FileName, GameLibraryCsvExporter.ToCsv(_gameLibrary), new System.Text.UTF8Encoding(true));
+                StatusText.Text = "Catálogo CSV guardado: " + dialog.FileName;
+            }
+            catch (Exception ex) { MessageBox.Show(this, ex.Message, "Error al exportar catálogo", MessageBoxButton.OK, MessageBoxImage.Warning); }
+        }
 
         private void BrowseOplRoot_Click(object sender, RoutedEventArgs e)
         {

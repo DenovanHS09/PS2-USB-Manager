@@ -21,7 +21,8 @@
 - [x] Detección de unidades extraíbles y estado del sistema de archivos.
 - [x] Inventario físico USB y asociación de volúmenes mediante WMI (solo lectura).
 - [x] Diagnóstico inicial de estructura OPL en modo de solo lectura.
-- [ ] Búsqueda, filtros, metadatos y carátulas opcionales.
+- [x] Catálogo local de ISO en CD/DVD con búsqueda, filtros, identificación BOOT2, detección de duplicados y exportación CSV (solo lectura).
+- [ ] Metadatos enriquecidos y carátulas opcionales con fuentes verificadas.
 - [x] Exportación CSV de informes de diagnóstico OPL.
 - [ ] Copias de seguridad y restauración verificadas.
 
