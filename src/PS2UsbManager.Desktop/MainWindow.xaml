@@ -64,6 +64,31 @@
           <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#AAB8C8" Margin="2,12,2,0" Text="Detección física mediante metadatos WMI de Windows. La presencia del dispositivo no implica compatibilidad OPL. Operación estrictamente de solo lectura."/>
         </Grid>
       </TabItem>
+      <TabItem Header="Biblioteca de juegos">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Catálogo local de imágenes ISO ubicadas directamente en CD y DVD. Solo lectura; no modifica la biblioteca." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="0,0,0,10"/>
+          <DockPanel Grid.Row="1" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Exportar CSV…" Click="ExportLibrary_Click" Padding="12,8" Background="#7867F5" Foreground="White" BorderThickness="0" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="Actualizar catálogo" Click="ScanLibrary_Click" Padding="12,8" Background="#24C6D9" Foreground="#101923" BorderThickness="0" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" Content="Examinar…" Click="BrowseLibrary_Click" Padding="12,8" Background="#344457" Foreground="#F2F5F8" BorderThickness="0" Margin="8,0,0,0"/>
+            <TextBox x:Name="LibraryRootText" VerticalContentAlignment="Center" Padding="8,5" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457"/>
+          </DockPanel>
+          <Grid Grid.Row="2">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <WrapPanel Grid.Row="0" Margin="0,0,0,8">
+              <TextBox x:Name="LibrarySearchText" Width="260" Margin="0,0,8,0" Padding="8,5" ToolTip="Buscar por archivo, ID, etiqueta o ruta" TextChanged="LibraryFilter_Changed" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457"/>
+              <ComboBox x:Name="LibraryFolderFilter" Width="110" Margin="0,0,8,0" Padding="6,5" SelectionChanged="LibraryFilter_Changed" SelectedIndex="0"><ComboBoxItem Content="Todas"/><ComboBoxItem Content="CD"/><ComboBoxItem Content="DVD"/></ComboBox>
+              <ComboBox x:Name="LibraryStatusFilter" Width="150" Padding="6,5" SelectionChanged="LibraryFilter_Changed" SelectedIndex="0"><ComboBoxItem Content="Todos"/><ComboBoxItem Content="Válidas"/><ComboBoxItem Content="Con errores"/><ComboBoxItem Content="Duplicados"/></ComboBox>
+            </WrapPanel>
+            <Border Grid.Row="1" Background="#182330" CornerRadius="8" Padding="8">
+              <ListView x:Name="GameLibraryList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0">
+                <ListView.View><GridView><GridViewColumn Header="Carpeta" DisplayMemberBinding="{Binding Folder}" Width="65"/><GridViewColumn Header="Archivo" DisplayMemberBinding="{Binding FileName}" Width="220"/><GridViewColumn Header="ID de juego" DisplayMemberBinding="{Binding GameId}" Width="120"/><GridViewColumn Header="Volumen" DisplayMemberBinding="{Binding VolumeLabel}" Width="140"/><GridViewColumn Header="Tamaño (bytes)" DisplayMemberBinding="{Binding Length}" Width="115"/><GridViewColumn Header="Estado" DisplayMemberBinding="{Binding Status}" Width="190"/></GridView></ListView>
+            </Border>
+          </Grid>
+          <TextBlock x:Name="LibrarySummaryText" Grid.Row="3" Text="Selecciona una biblioteca OPL para comenzar." Foreground="#24C6D9" Margin="2,10,2,0"/>
+        </Grid>
+      </TabItem>
       <TabItem Header="Diagnóstico OPL">
         <Grid Margin="14">
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
