@@ -1,0 +1,23 @@
+name: Repository checks
+
+on:
+  push:
+    branches: [ main, 'foundation/**' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate required project files
+        shell: bash
+        run: |
+          set -euo pipefail
+          files=(README.md LICENSE CONTRIBUTING.md docs/ARCHITECTURE.md docs/FORMATS.md docs/USBUTIL-ANALYSIS.md docs/ROADMAP.md)
+          for file in "${files[@]}"; do
+            test -s "$file" || { echo "Missing or empty: $file"; exit 1; }
+          done
+          echo "All required foundation files are present."
