@@ -37,3 +37,6 @@ La pestaña **Diagnóstico OPL** permite seleccionar una raíz de unidad o carpe
 
 El diagnóstico no recorre subdirectorios de forma recursiva, no lee ni repara el índice `ul.cfg`, no verifica el contenido de las partes USBExtreme y no crea, elimina ni modifica archivos. La presencia de carpetas o nombres esperados no equivale a certificar compatibilidad total con OPL.
 \n\n## Exportación de informes\n\nDespués de ejecutar el diagnóstico OPL, el botón **Exportar informe CSV…** guarda los resultados mostrados en la lista. El archivo contiene categoría, elemento, estado y detalle de cada hallazgo; usa codificación UTF-8 con BOM para facilitar su apertura en hojas de cálculo. La exportación solo lee el informe ya generado y no vuelve a acceder ni modifica la unidad inspeccionada.\n
+## Catálogo de juegos
+
+La pestaña **Biblioteca de juegos** examina las imágenes `.iso` ubicadas directamente en las carpetas `CD` y `DVD`. Para cada archivo muestra nombre, categoría, tamaño, etiqueta ISO9660, identificador BOOT2 cuando puede extraerse y estado de lectura. La búsqueda cubre nombre, ruta, ID y etiqueta; los filtros separan CD/DVD, ISO válidas, errores y duplicados. El catálogo se mantiene en memoria durante la sesión y puede exportarse a CSV UTF-8 con BOM. No se inventan títulos comerciales, región ni compatibilidad OPL, y no se escriben metadatos en la unidad.
