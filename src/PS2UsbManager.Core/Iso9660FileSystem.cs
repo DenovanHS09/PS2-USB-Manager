@@ -10,6 +10,7 @@ namespace PS2UsbManager.Core
         public string Name { get; internal set; }
         public string RelativePath { get; internal set; }
         public bool IsDirectory { get; internal set; }
+        public string Type { get { return IsDirectory ? "Carpeta" : "Archivo"; } }
         public uint Extent { get; internal set; }
         public uint Length { get; internal set; }
     }
@@ -157,9 +158,9 @@ namespace PS2UsbManager.Core
             string name = rawName;
             int version = name.LastIndexOf(';');
             if (version >= 0) name = name.Substring(0, version);
-            if (name.EndsWith(".", StringComparison.Ordinal)) name = name.TrimEnd('.');
+            if (rawName != "." && rawName != ".." && name.EndsWith(".", StringComparison.Ordinal)) name = name.TrimEnd('.');
             bool isDirectory = (data[offset + 25] & 0x02) != 0;
-            string relative = parent.Length == 0 || rawName == "." ? name :
+            string relative = rawName == "." && parent.Length == 0 ? String.Empty : parent.Length == 0 ? name :
                 rawName == ".." ? parent : parent + "/" + name;
             return new IsoDirectoryEntry { Name = name, RelativePath = relative, IsDirectory = isDirectory, Extent = extent, Length = length };
         }
