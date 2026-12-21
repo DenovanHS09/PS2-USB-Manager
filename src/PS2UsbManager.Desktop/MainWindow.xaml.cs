@@ -17,6 +17,7 @@ namespace PS2UsbManager.Desktop
         {
             InitializeComponent();
             RefreshDrives();
+            RefreshPhysicalUsb();
         }
 
         private void OpenIso_Click(object sender, RoutedEventArgs e)
@@ -95,6 +96,20 @@ namespace PS2UsbManager.Desktop
         }
 
         private void RefreshDrives_Click(object sender, RoutedEventArgs e) { RefreshDrives(); }
+        private void RefreshPhysicalUsb_Click(object sender, RoutedEventArgs e) { RefreshPhysicalUsb(); }
+
+        private void RefreshPhysicalUsb()
+        {
+            try
+            {
+                PhysicalUsbList.ItemsSource = new PhysicalUsbDeviceScanner().Scan();
+                StatusText.Text = "Inventario físico USB completado. Consulta WMI de solo lectura; no se modificó ningún dispositivo.";
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "No se pudo consultar el inventario físico USB: " + ex.Message;
+            }
+        }
 
         private void RefreshDrives()
         {
