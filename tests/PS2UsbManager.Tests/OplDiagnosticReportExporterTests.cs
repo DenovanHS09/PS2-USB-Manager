@@ -1,7 +1,8 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PS2UsbManager.Core;
-using System.Collections.Generic;
+using System;
 using System.IO;
+using System.Linq;
 
 namespace PS2UsbManager.Tests
 {
@@ -11,43 +12,39 @@ namespace PS2UsbManager.Tests
         [TestMethod]
         public void ExportsHeaderAndAllDiagnosticRows()
         {
-            var report = new OplDiagnosticReport
+            string root = CreateTempDirectory();
+            try
             {
-                Items = new List<OplDiagnosticItem>
-                {
-                    new OplDiagnosticItem { Category = "Imagen ISO", Name = "DVD/GAME.iso", Status = "ISO9660 válida", Details = "ID: SLUS-123.45" },
-                    new OplDiagnosticItem { Category = "Seguridad", Name = "Solo lectura", Status = "Completada", Details = "Sin cambios." }
-                }
-            };
-
-            string csv = OplDiagnosticReportExporter.ToCsv(report);
-
-            StringAssert.Contains(csv, "Categoria,Elemento,Estado,Detalle");
-            StringAssert.Contains(csv, "Imagen ISO,DVD/GAME.iso,ISO9660 válida,ID: SLUS-123.45");
-            StringAssert.Contains(csv, "Seguridad,Solo lectura,Completada,Sin cambios.");
+                Directory.CreateDirectory(Path.Combine(root, "CD"));
+                var report = new OplUsbLayoutInspector().Inspect(root);
+                string csv = OplDiagnosticReportExporter.ToCsv(report);
+                StringAssert.Contains(csv, "Categoria,Elemento,Estado,Detalle");
+                StringAssert.Contains(csv, "Carpeta,CD,Encontrada");
+                StringAssert.Contains(csv, "Seguridad,Inspección de solo lectura,Completada");
+                Assert.AreEqual(report.Items.Count(x => x != null), csv.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries).Length - 1);
+            }
+            finally { Directory.Delete(root, true); }
         }
 
         [TestMethod]
         public void EscapesCommasQuotesAndLineBreaksAccordingToCsvRules()
         {
-            var report = new OplDiagnosticReport
-            {
-                Items = new List<OplDiagnosticItem>
-                {
-                    new OplDiagnosticItem { Category = "Prueba", Name = "juego, edición", Status = "Revisar", Details = "Dijo \"cuidado\"\r\nsegunda línea" }
-                }
-            };
-
-            string csv = OplDiagnosticReportExporter.ToCsv(report);
-
-            StringAssert.Contains(csv, "\"juego, edición\"");
-            StringAssert.Contains(csv, "\"Dijo \"\"cuidado\"\"\r\nsegunda línea\"");
+            Assert.AreEqual("\"juego, edición\"", OplDiagnosticReportExporter.EscapeCsvField("juego, edición"));
+            Assert.AreEqual("\"Dijo \"\"cuidado\"\"\r\nsegunda línea\"", OplDiagnosticReportExporter.EscapeCsvField("Dijo \"cuidado\"\r\nsegunda línea"));
+            Assert.AreEqual(String.Empty, OplDiagnosticReportExporter.EscapeCsvField(null));
         }
 
         [TestMethod]
         public void RejectsNullReport()
         {
-            Assert.ThrowsException<System.ArgumentNullException>(() => OplDiagnosticReportExporter.ToCsv(null));
+            Assert.ThrowsException<ArgumentNullException>(() => OplDiagnosticReportExporter.ToCsv(null));
+        }
+
+        private static string CreateTempDirectory()
+        {
+            string path = Path.Combine(Path.GetTempPath(), "PS2UsbManager-Export-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(path);
+            return path;
         }
     }
 }
