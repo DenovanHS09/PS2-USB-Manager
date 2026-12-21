@@ -36,3 +36,4 @@ La pestaña **Diagnóstico OPL** permite seleccionar una raíz de unidad o carpe
 - Validación ISO9660 de archivos `.iso` encontrados directamente dentro de CD y DVD, incluyendo la extracción del identificador BOOT2 cuando está disponible.
 
 El diagnóstico no recorre subdirectorios de forma recursiva, no lee ni repara el índice `ul.cfg`, no verifica el contenido de las partes USBExtreme y no crea, elimina ni modifica archivos. La presencia de carpetas o nombres esperados no equivale a certificar compatibilidad total con OPL.
+\n\n## Exportación de informes\n\nDespués de ejecutar el diagnóstico OPL, el botón **Exportar informe CSV…** guarda los resultados mostrados en la lista. El archivo contiene categoría, elemento, estado y detalle de cada hallazgo; usa codificación UTF-8 con BOM para facilitar su apertura en hojas de cálculo. La exportación solo lee el informe ya generado y no vuelve a acceder ni modifica la unidad inspeccionada.\n
