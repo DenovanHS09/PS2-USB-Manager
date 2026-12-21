@@ -17,15 +17,15 @@ namespace PS2UsbManager.Core
             foreach (OplDiagnosticItem item in report.Items)
             {
                 if (item == null) continue;
-                output.Append(Csv(item.Category)).Append(',')
-                    .Append(Csv(item.Name)).Append(',')
-                    .Append(Csv(item.Status)).Append(',')
-                    .Append(Csv(item.Details)).AppendLine();
+                output.Append(EscapeCsvField(item.Category)).Append(',')
+                    .Append(EscapeCsvField(item.Name)).Append(',')
+                    .Append(EscapeCsvField(item.Status)).Append(',')
+                    .Append(EscapeCsvField(item.Details)).AppendLine();
             }
             return output.ToString();
         }
 
-        private static string Csv(string value)
+        public static string EscapeCsvField(string value)
         {
             string text = value ?? String.Empty;
             if (text.IndexOfAny(new[] { ',', '"', '\r', '\n' }) < 0) return text;
