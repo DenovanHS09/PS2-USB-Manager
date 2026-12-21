@@ -1,2 +1,88 @@
-using Microsoft.Win32;using PS2UsbManager.Core;using System;using System.IO;using System.Windows;
-namespace PS2UsbManager.Desktop { public partial class MainWindow:Window { public MainWindow(){InitializeComponent();} void OpenIso_Click(object sender,RoutedEventArgs e){var d=new OpenFileDialog{Filter="Imágenes ISO (*.iso)|*.iso|Todos (*.*)|*.*",CheckFileExists=true};if(d.ShowDialog()!=true)return;try{var x=new Iso9660Reader().Inspect(d.FileName);ResultText.Text="ANÁLISIS COMPLETADO\n\nArchivo: "+Path.GetFileName(d.FileName)+"\nTamaño: "+(x.IsoLength/1048576d).ToString("N2")+" MiB\nEtiqueta: "+x.VolumeLabel+"\nBOOT2: "+x.BootPath+"\nID del juego: "+x.GameId+"\n\nISO original intacta.";}catch(Exception ex){MessageBox.Show(this,ex.Message,"Error al analizar ISO",MessageBoxButton.OK,MessageBoxImage.Warning);}} } }
+using Microsoft.Win32;
+using PS2UsbManager.Core;
+using System;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Input;
+
+namespace PS2UsbManager.Desktop
+{
+    public partial class MainWindow : Window
+    {
+        private Iso9660FileSystem _fileSystem;
+        private string _currentDirectory = String.Empty;
+        private string _imagePath;
+
+        public MainWindow() { InitializeComponent(); }
+
+        private void OpenIso_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog { Filter = "Imágenes ISO (*.iso)|*.iso|Todos (*.*)|*.*", CheckFileExists = true };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                var info = new Iso9660Reader().Inspect(dialog.FileName);
+                _fileSystem = new Iso9660FileSystem(dialog.FileName);
+                _imagePath = dialog.FileName;
+                _currentDirectory = String.Empty;
+                LoadDirectory();
+                StatusText.Text = "ISO válida · " + info.GameId + " · " + (info.IsoLength / 1048576d).ToString("N2") + " MiB · " + info.VolumeLabel;
+            }
+            catch (Exception ex)
+            {
+                _fileSystem = null;
+                EntriesList.ItemsSource = null;
+                PathText.Text = "No se pudo abrir la ISO";
+                StatusText.Text = ex.Message;
+                MessageBox.Show(this, ex.Message, "Error al analizar ISO", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void LoadDirectory()
+        {
+            EntriesList.ItemsSource = _fileSystem.ListDirectory(_currentDirectory);
+            PathText.Text = Path.GetFileName(_imagePath) + "  /  " + (_currentDirectory.Length == 0 ? " [raíz]" : _currentDirectory);
+            UpButton.IsEnabled = _currentDirectory.Length > 0;
+            ExtractButton.IsEnabled = false;
+        }
+
+        private void EntriesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            var entry = EntriesList.SelectedItem as IsoDirectoryEntry;
+            if (entry == null) return;
+            if (entry.IsDirectory)
+            {
+                _currentDirectory = entry.RelativePath;
+                try { LoadDirectory(); }
+                catch (Exception ex) { MessageBox.Show(this, ex.Message, "Error de directorio", MessageBoxButton.OK, MessageBoxImage.Warning); }
+            }
+            else ExtractButton.IsEnabled = true;
+        }
+
+        private void Up_Click(object sender, RoutedEventArgs e)
+        {
+            if (String.IsNullOrEmpty(_currentDirectory)) return;
+            int separator = _currentDirectory.LastIndexOf('/');
+            _currentDirectory = separator < 0 ? String.Empty : _currentDirectory.Substring(0, separator);
+            LoadDirectory();
+        }
+
+        private void Extract_Click(object sender, RoutedEventArgs e)
+        {
+            var entry = EntriesList.SelectedItem as IsoDirectoryEntry;
+            if (entry == null || entry.IsDirectory) return;
+            var dialog = new SaveFileDialog { FileName = entry.Name, OverwritePrompt = true };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                _fileSystem.ExtractFile(entry, dialog.FileName);
+                StatusText.Text = "Extraído correctamente: " + dialog.FileName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Error de extracción", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+    }
+}
