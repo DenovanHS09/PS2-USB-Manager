@@ -25,3 +25,14 @@ La consulta WMI es de solo lectura. No se abren dispositivos físicos para escri
 ## Próximo paso
 
 Añadir diagnóstico de estructura OPL sin modificar el contenido: detección de archivos y carpetas esperados, verificación de consistencia y reporte de problemas. No se implementará escritura de `ul.cfg` hasta contrastar su formato con especificaciones y vectores de prueba fiables.
+
+## Diagnóstico de estructura OPL
+
+La pestaña **Diagnóstico OPL** permite seleccionar una raíz de unidad o carpeta y comprobar, en modo de solo lectura:
+
+- Presencia de los directorios conocidos CD, DVD, ART, CFG, CHT, LNG, THM y VMC. CD/DVD se señalan como categorías principales; los demás se muestran como opcionales.
+- Presencia y tamaño de `ul.cfg`, sin interpretar sus bytes.
+- Detección de archivos cuyo nombre comienza por `ul.`, sin asumir la estructura interna ni la secuencia de partes.
+- Validación ISO9660 de archivos `.iso` encontrados directamente dentro de CD y DVD, incluyendo la extracción del identificador BOOT2 cuando está disponible.
+
+El diagnóstico no recorre subdirectorios de forma recursiva, no lee ni repara el índice `ul.cfg`, no verifica el contenido de las partes USBExtreme y no crea, elimina ni modifica archivos. La presencia de carpetas o nombres esperados no equivale a certificar compatibilidad total con OPL.
