@@ -135,6 +135,11 @@ namespace PS2UsbManager.Desktop
             }
         }
 
+        private void LibrarySearch_Changed(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (GameLibraryList != null) ApplyLibraryFilter();
+        }
+
         private void LibraryFilter_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
         {
             if (GameLibraryList != null) ApplyLibraryFilter();
