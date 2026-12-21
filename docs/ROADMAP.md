@@ -11,7 +11,7 @@
 
 - [ ] Lector ISO9660 seguro y extracción de SYSTEM.CNF / BOOT2.
 - [ ] Especificación comprobada de ul.cfg y CRC OPL.
-- [ ] Lectura, validación y diagnóstico de bibliotecas existentes.
+- [x] Diagnóstico inicial de bibliotecas OPL, identificación BOOT2 y detección de nombres/IDs ISO duplicados (solo lectura).
 - [ ] Instalación ISO a USBExtreme/OPL con división correcta, progreso y cancelación.
 - [ ] Renombrar y eliminar juegos con copia de seguridad del índice.
 - [ ] Recuperación de operaciones interrumpidas.
