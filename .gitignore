@@ -1,0 +1,20 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
+*.pdb
+*.dll
+*.exe
+
+# Build and test output
+artifacts/
+TestResults/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp

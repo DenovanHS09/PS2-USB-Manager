@@ -41,7 +41,8 @@ La primera etapa establece arquitectura, especificaciones, pruebas automatizadas
 - [Análisis funcional de USBUtil 2.2](docs/USBUTIL-ANALYSIS.md)
 - [Plan de desarrollo](docs/ROADMAP.md)
 - [Contribuir](CONTRIBUTING.md)
+- [Licencia MIT](LICENSE)
 
 ## Licencia
 
-La licencia del código del proyecto se definirá en la primera entrega de código ejecutable. Los formatos y protocolos de terceros conservarán sus respectivas atribuciones y condiciones.
+El código original de este repositorio se publica bajo MIT. Las especificaciones, marcas y componentes de terceros conservan sus propias licencias y atribuciones. No se incorporarán componentes GPL u otras dependencias incompatibles sin una decisión explícita y revisión de compatibilidad de licencias.
