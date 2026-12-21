@@ -47,6 +47,12 @@ namespace PS2UsbManager.Desktop
             ExtractButton.IsEnabled = false;
         }
 
+        private void EntriesList_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            var selected = EntriesList.SelectedItem as IsoDirectoryEntry;
+            ExtractButton.IsEnabled = selected != null && !selected.IsDirectory;
+        }
+
         private void EntriesList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             var entry = EntriesList.SelectedItem as IsoDirectoryEntry;
