@@ -2,7 +2,6 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PS2UsbManager.Core;
 using System;
 using System.IO;
-using System.Linq;
 
 namespace PS2UsbManager.Tests
 {
@@ -40,8 +39,8 @@ namespace PS2UsbManager.Tests
         {
             var entries = new[]
             {
-                new GameLibraryEntryForTest().Create("DVD", "God of War.iso", "SLUS-123.45", "ISO válida"),
-                new GameLibraryEntryForTest().Create("CD", "Demo.iso", "No identificado", "No validada")
+                new GameLibraryEntry("DVD", "God of War.iso", "SLUS-123.45", "", 123, "ISO válida", "", "DVD/God of War.iso"),
+                new GameLibraryEntry("CD", "Demo.iso", "No identificado", "", 123, "No validada", "", "CD/Demo.iso")
             };
             var catalog = new GameLibraryCatalog();
             Assert.AreEqual(1, catalog.Filter(entries, "god", "DVD", "Válidas").Count);
@@ -52,20 +51,17 @@ namespace PS2UsbManager.Tests
         [TestMethod]
         public void CsvEscapesCommasQuotesAndLineBreaks()
         {
-            var item = new GameLibraryEntry("DVD", "A,\\"B\\".iso", "ID", "", 123, "ISO válida", "línea 1\\nlínea 2", "ruta");
+            var item = new GameLibraryEntry("DVD", "A,\"B\".iso", "ID", "", 123, "ISO válida", "línea 1\nlínea 2", "ruta");
             string csv = GameLibraryCsvExporter.ToCsv(new[] { item });
             StringAssert.Contains(csv, "\"A,\"\"B\"\".iso\"");
             StringAssert.Contains(csv, "\"línea 1\nlínea 2\"");
         }
 
-        private static string Temp() { string p = Path.Combine(Path.GetTempPath(), "PS2Lib-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(p); return p; }
-
-        private sealed class GameLibraryEntryForTest
+        private static string Temp()
         {
-            public GameLibraryEntry Create(string folder, string name, string id, string status)
-            {
-                return new GameLibraryEntry(folder, name, id, String.Empty, 123, status, String.Empty, Path.Combine(folder, name));
-            }
+            string path = Path.Combine(Path.GetTempPath(), "PS2Lib-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(path);
+            return path;
         }
     }
 }
