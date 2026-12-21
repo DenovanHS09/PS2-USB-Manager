@@ -83,7 +83,7 @@
             </WrapPanel>
             <Border Grid.Row="1" Background="#182330" CornerRadius="8" Padding="8">
               <ListView x:Name="GameLibraryList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0">
-                <ListView.View><GridView><GridViewColumn Header="Carpeta" DisplayMemberBinding="{Binding Folder}" Width="65"/><GridViewColumn Header="Archivo" DisplayMemberBinding="{Binding FileName}" Width="220"/><GridViewColumn Header="ID de juego" DisplayMemberBinding="{Binding GameId}" Width="120"/><GridViewColumn Header="Volumen" DisplayMemberBinding="{Binding VolumeLabel}" Width="140"/><GridViewColumn Header="Tamaño (bytes)" DisplayMemberBinding="{Binding Length}" Width="115"/><GridViewColumn Header="Estado" DisplayMemberBinding="{Binding Status}" Width="190"/></GridView></ListView>
+                <ListView.View><GridView><GridViewColumn Header="Carpeta" DisplayMemberBinding="{Binding Folder}" Width="65"/><GridViewColumn Header="Archivo" DisplayMemberBinding="{Binding FileName}" Width="220"/><GridViewColumn Header="ID de juego" DisplayMemberBinding="{Binding GameId}" Width="120"/><GridViewColumn Header="Volumen" DisplayMemberBinding="{Binding VolumeLabel}" Width="140"/><GridViewColumn Header="Tamaño (bytes)" DisplayMemberBinding="{Binding Length}" Width="115"/><GridViewColumn Header="Estado" DisplayMemberBinding="{Binding Status}" Width="190"/></GridView></ListView.View></ListView>
             </Border>
           </Grid>
           <TextBlock x:Name="LibrarySummaryText" Grid.Row="3" Text="Selecciona una biblioteca OPL para comenzar." Foreground="#24C6D9" Margin="2,10,2,0"/>
