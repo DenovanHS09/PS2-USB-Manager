@@ -43,6 +43,27 @@
           <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#AAB8C8" Margin="2,12,2,0" Text="Nota: Windows puede presentar algunos discos USB externos como unidades fijas. Esta primera detección muestra únicamente volúmenes clasificados por Windows como extraíbles; no equivale a un inventario completo de dispositivos USB físicos."/>
         </Grid>
       </TabItem>
+      <TabItem Header="Dispositivos USB">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <DockPanel Grid.Row="0" Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Actualizar detección" Click="RefreshPhysicalUsb_Click" Padding="14,9" Background="#24C6D9" Foreground="#101923" BorderThickness="0"/>
+            <TextBlock Text="Inventario físico USB · incluye discos externos reconocidos como unidades fijas" VerticalAlignment="Center" Foreground="#AAB8C8"/>
+          </DockPanel>
+          <Border Grid.Row="1" Background="#182330" CornerRadius="8" Padding="8">
+            <ListView x:Name="PhysicalUsbList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0">
+              <ListView.View><GridView>
+                <GridViewColumn Header="Dispositivo" DisplayMemberBinding="{Binding Model}" Width="250"/>
+                <GridViewColumn Header="Identificador físico" DisplayMemberBinding="{Binding DeviceId}" Width="180"/>
+                <GridViewColumn Header="Interfaz" DisplayMemberBinding="{Binding InterfaceType}" Width="80"/>
+                <GridViewColumn Header="Capacidad" DisplayMemberBinding="{Binding CapacityText}" Width="110"/>
+                <GridViewColumn Header="Volúmenes asociados" DisplayMemberBinding="{Binding VolumeSummary}" Width="220"/>
+              </GridView></ListView.View>
+            </ListView>
+          </Border>
+          <TextBlock Grid.Row="2" TextWrapping="Wrap" Foreground="#AAB8C8" Margin="2,12,2,0" Text="Detección física mediante metadatos WMI de Windows. La presencia del dispositivo no implica compatibilidad OPL. Operación estrictamente de solo lectura."/>
+        </Grid>
+      </TabItem>
     </TabControl>
     <TextBlock x:Name="StatusText" Grid.Row="2" Text="Abre una ISO o inspecciona las unidades extraíbles. Todas las operaciones de esta versión son de lectura, salvo la extracción explícita de archivos ISO." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="2,12,2,0"/>
   </Grid>

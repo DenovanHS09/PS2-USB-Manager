@@ -4,6 +4,7 @@ using System;
 using System.IO;
 using System.Windows;
 using System.Windows.Input;
+using System.Threading.Tasks;
 
 namespace PS2UsbManager.Desktop
 {
@@ -17,6 +18,7 @@ namespace PS2UsbManager.Desktop
         {
             InitializeComponent();
             RefreshDrives();
+            _ = RefreshPhysicalUsbAsync();
         }
 
         private void OpenIso_Click(object sender, RoutedEventArgs e)
@@ -95,6 +97,25 @@ namespace PS2UsbManager.Desktop
         }
 
         private void RefreshDrives_Click(object sender, RoutedEventArgs e) { RefreshDrives(); }
+        private async void RefreshPhysicalUsb_Click(object sender, RoutedEventArgs e)
+        {
+            await RefreshPhysicalUsbAsync();
+        }
+
+        private async Task RefreshPhysicalUsbAsync()
+        {
+            StatusText.Text = "Consultando dispositivos USB…";
+            try
+            {
+                var devices = await Task.Run(() => new PhysicalUsbDeviceScanner().Scan());
+                PhysicalUsbList.ItemsSource = devices;
+                StatusText.Text = "Inventario físico USB completado. Consulta WMI de solo lectura; no se modificó ningún dispositivo.";
+            }
+            catch (Exception ex)
+            {
+                StatusText.Text = "No se pudo consultar el inventario físico USB: " + ex.Message;
+            }
+        }
 
         private void RefreshDrives()
         {
