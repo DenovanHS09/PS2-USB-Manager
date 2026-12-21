@@ -18,6 +18,40 @@ namespace PS2UsbManager.Desktop
         private string _imagePath;
         private OplDiagnosticReport _lastOplReport;
         private IList<GameLibraryEntry> _gameLibrary = new List<GameLibraryEntry>();
+        private void BrowsePreflightIso_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new OpenFileDialog { Filter = "Imágenes ISO (*.iso)|*.iso", CheckFileExists = true };
+            if (dialog.ShowDialog() == true) PreflightIsoText.Text = dialog.FileName;
+        }
+
+        private void BrowsePreflightTarget_Click(object sender, RoutedEventArgs e)
+        {
+            using (var dialog = new WinForms.FolderBrowserDialog())
+            {
+                dialog.Description = "Selecciona una carpeta existente en la unidad de destino";
+                dialog.ShowNewFolderButton = false;
+                if (dialog.ShowDialog() == WinForms.DialogResult.OK) PreflightTargetText.Text = dialog.SelectedPath;
+            }
+        }
+
+        private async void RunPreflight_Click(object sender, RoutedEventArgs e)
+        {
+            PreflightSummaryText.Text = "Comprobando ISO y destino…";
+            PreflightChecksList.ItemsSource = null;
+            try
+            {
+                var result = await Task.Run(() => new OplInstallPreflight().Check(PreflightIsoText.Text, PreflightTargetText.Text));
+                PreflightChecksList.ItemsSource = result.Checks;
+                PreflightSummaryText.Text = result.Summary;
+                StatusText.Text = "Comprobación previa terminada. No se escribió ningún archivo ni se modificó la unidad.";
+            }
+            catch (Exception ex)
+            {
+                PreflightSummaryText.Text = "No se pudo comprobar: " + ex.Message;
+                StatusText.Text = "Comprobación previa fallida; no se modificó ningún archivo.";
+            }
+        }
+
 
         public MainWindow()
         {

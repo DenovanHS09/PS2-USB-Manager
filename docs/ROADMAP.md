@@ -13,6 +13,7 @@
 - [ ] Especificación comprobada de ul.cfg y CRC OPL.
 - [x] Diagnóstico inicial de bibliotecas OPL, identificación BOOT2 y detección de nombres/IDs ISO duplicados (solo lectura).
 - [ ] Instalación ISO a USBExtreme/OPL con división correcta, progreso y cancelación.
+- [x] Comprobación previa de ISO, sistema de archivos y espacio libre (solo lectura; escritura bloqueada hasta validar ul.cfg y las partes).
 - [ ] Renombrar y eliminar juegos con copia de seguridad del índice.
 - [ ] Recuperación de operaciones interrumpidas.
 

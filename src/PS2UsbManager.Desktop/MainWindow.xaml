@@ -89,6 +89,29 @@
           <TextBlock x:Name="LibrarySummaryText" Grid.Row="3" Text="Selecciona una biblioteca OPL para comenzar." Foreground="#24C6D9" Margin="2,10,2,0"/>
         </Grid>
       </TabItem>
+      <TabItem Header="Preparar instalación">
+        <Grid Margin="14">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <TextBlock Grid.Row="0" Text="Comprobación previa de una ISO y su unidad de destino. Esta función es estrictamente de solo lectura; todavía no instala ni divide juegos." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="0,0,0,12"/>
+          <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Imagen ISO" VerticalAlignment="Center" Margin="0,0,10,8"/>
+            <TextBox x:Name="PreflightIsoText" Grid.Row="0" Grid.Column="1" Margin="0,0,8,8" Padding="8,5" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457"/>
+            <Button Grid.Row="0" Grid.Column="2" Content="Examinar ISO…" Click="BrowsePreflightIso_Click" Padding="12,7" Background="#344457" Foreground="#F2F5F8" BorderThickness="0" Margin="0,0,0,8"/>
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Destino" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBox x:Name="PreflightTargetText" Grid.Row="1" Grid.Column="1" Margin="0,0,8,0" Padding="8,5" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457"/>
+            <Button Grid.Row="1" Grid.Column="2" Content="Examinar carpeta…" Click="BrowsePreflightTarget_Click" Padding="12,7" Background="#344457" Foreground="#F2F5F8" BorderThickness="0"/>
+          </Grid>
+          <Border Grid.Row="2" Background="#182330" CornerRadius="8" Padding="10">
+            <ListView x:Name="PreflightChecksList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0"/>
+          </Border>
+          <DockPanel Grid.Row="3" Margin="0,10,0,0">
+            <Button DockPanel.Dock="Right" Content="Comprobar requisitos" Click="RunPreflight_Click" Padding="14,9" Background="#24C6D9" Foreground="#101923" BorderThickness="0"/>
+            <TextBlock x:Name="PreflightSummaryText" Text="Selecciona una ISO y una carpeta de destino." Foreground="#24C6D9" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0"/>
+          </DockPanel>
+        </Grid>
+      </TabItem>
       <TabItem Header="Diagnóstico OPL">
         <Grid Margin="14">
           <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
