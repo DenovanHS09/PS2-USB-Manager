@@ -52,8 +52,7 @@ namespace PS2UsbManager.Tests
         [TestMethod]
         public void CsvEscapesCommasQuotesAndLineBreaks()
         {
-            var item = new GameLibraryEntryForTest().Create("DVD", "A,\"B\".iso", "ID", "ISO válida");
-            item.Details = "línea 1\nlínea 2";
+            var item = new GameLibraryEntry("DVD", "A,\\"B\\".iso", "ID", "", 123, "ISO válida", "línea 1\\nlínea 2", "ruta");
             string csv = GameLibraryCsvExporter.ToCsv(new[] { item });
             StringAssert.Contains(csv, "\"A,\"\"B\"\".iso\"");
             StringAssert.Contains(csv, "\"línea 1\nlínea 2\"");
