@@ -117,7 +117,7 @@ namespace PS2UsbManager.Core
             if (directory.Length > MaxDirectoryBytes) throw new InvalidDataException("Directorio ISO demasiado grande.");
             long offset = checked((long)directory.Extent * SectorSize);
             if (checked(offset + directory.Length) > stream.Length) throw new InvalidDataException("Directorio fuera de los límites de la ISO.");
-            var bytes = new byte[directory.Length];
+            var bytes = new byte[(int)directory.Length];
             stream.Position = offset;
             ReadExactly(stream, bytes);
             var entries = new List<IsoDirectoryEntry>();
