@@ -1,0 +1,1 @@
+<Application x:Class="PS2UsbManager.Desktop.App" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" StartupUri="MainWindow.xaml"><Application.Resources><SolidColorBrush x:Key="Accent" Color="#24C6D9"/></Application.Resources></Application>

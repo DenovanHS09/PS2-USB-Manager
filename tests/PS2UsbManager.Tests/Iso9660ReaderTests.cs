@@ -1,0 +1,2 @@
+using Microsoft.VisualStudio.TestTools.UnitTesting;using PS2UsbManager.Core;using System.IO;
+namespace PS2UsbManager.Tests { [TestClass] public class Iso9660ReaderTests { [TestMethod] public void RejectsTooSmallImage(){using(var s=new MemoryStream(new byte[2048]))Assert.ThrowsException<InvalidDataException>(()=>new Iso9660Reader().Inspect(s));} [TestMethod] public void RejectsInvalidDescriptor(){using(var s=new MemoryStream(new byte[17*2048]))Assert.ThrowsException<InvalidDataException>(()=>new Iso9660Reader().Inspect(s));} } }

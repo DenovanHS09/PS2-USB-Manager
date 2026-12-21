@@ -1,0 +1,1 @@
+using System.Windows; namespace PS2UsbManager.Desktop { public partial class App : Application {} }
