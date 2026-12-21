@@ -13,7 +13,8 @@ namespace PS2UsbManager.Desktop
     {
         private Iso9660FileSystem _fileSystem;
         private string _currentDirectory = String.Empty;
-        private string _imagePath;\n        private OplDiagnosticReport _lastOplReport;
+        private string _imagePath;
+        private OplDiagnosticReport _lastOplReport;
 
         public MainWindow()
         {
@@ -118,12 +119,16 @@ namespace PS2UsbManager.Desktop
                 return;
             }
 
-            _lastOplReport = null;\n            ExportOplReportButton.IsEnabled = false;\n            OplSummaryText.Text = "Analizando estructura OPL…";
+            _lastOplReport = null;
+            ExportOplReportButton.IsEnabled = false;
+            OplSummaryText.Text = "Analizando estructura OPL…";
             OplDiagnosticList.ItemsSource = null;
             try
             {
                 OplDiagnosticReport report = await Task.Run(() => new OplUsbLayoutInspector().Inspect(root));
-                _lastOplReport = report;\n                ExportOplReportButton.IsEnabled = true;\n                OplDiagnosticList.ItemsSource = report.Items;
+                _lastOplReport = report;
+                ExportOplReportButton.IsEnabled = true;
+                OplDiagnosticList.ItemsSource = report.Items;
                 OplSummaryText.Text = report.Summary + " · Solo lectura.";
                 StatusText.Text = "Diagnóstico OPL completado. No se modificó ningún archivo.";
             }
@@ -134,7 +139,23 @@ namespace PS2UsbManager.Desktop
             }
         }
 
-        private void ExportOplReport_Click(object sender, RoutedEventArgs e)\n        {\n            if (_lastOplReport == null) return;\n            var dialog = new SaveFileDialog { FileName = "diagnostico-opl.csv", Filter = "Informe CSV (*.csv)|*.csv", DefaultExt = ".csv", AddExtension = true, OverwritePrompt = true };\n            if (dialog.ShowDialog() != true) return;\n            try\n            {\n                File.WriteAllText(dialog.FileName, OplDiagnosticReportExporter.ToCsv(_lastOplReport), new System.Text.UTF8Encoding(true));\n                StatusText.Text = "Informe CSV guardado: " + dialog.FileName;\n            }\n            catch (Exception ex)\n            {\n                MessageBox.Show(this, ex.Message, "Error al exportar informe", MessageBoxButton.OK, MessageBoxImage.Warning);\n            }\n        }\n\n        private void RefreshDrives_Click(object sender, RoutedEventArgs e) { RefreshDrives(); }
+        private void ExportOplReport_Click(object sender, RoutedEventArgs e)
+        {
+            if (_lastOplReport == null) return;
+            var dialog = new SaveFileDialog { FileName = "diagnostico-opl.csv", Filter = "Informe CSV (*.csv)|*.csv", DefaultExt = ".csv", AddExtension = true, OverwritePrompt = true };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                File.WriteAllText(dialog.FileName, OplDiagnosticReportExporter.ToCsv(_lastOplReport), new System.Text.UTF8Encoding(true));
+                StatusText.Text = "Informe CSV guardado: " + dialog.FileName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Error al exportar informe", MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void RefreshDrives_Click(object sender, RoutedEventArgs e) { RefreshDrives(); }
         private async void RefreshPhysicalUsb_Click(object sender, RoutedEventArgs e)
         {
             await RefreshPhysicalUsbAsync();
