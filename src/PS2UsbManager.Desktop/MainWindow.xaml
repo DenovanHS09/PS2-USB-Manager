@@ -12,10 +12,10 @@
     </WrapPanel>
     <TextBlock x:Name="PathText" Grid.Row="2" Text="Ninguna ISO abierta" Foreground="#24C6D9" Margin="2,0,0,10"/>
     <Border Grid.Row="3" Background="#202B3A" CornerRadius="10" Padding="10">
-      <ListView x:Name="EntriesList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0" MouseDoubleClick="EntriesList_MouseDoubleClick">
+      <ListView x:Name="EntriesList" Background="Transparent" Foreground="#F2F5F8" BorderThickness="0" MouseDoubleClick="EntriesList_MouseDoubleClick" SelectionChanged="EntriesList_SelectionChanged">
         <ListView.View><GridView>
           <GridViewColumn Header="Nombre" DisplayMemberBinding="{Binding Name}" Width="480"/>
-          <GridViewColumn Header="Tipo" DisplayMemberBinding="{Binding IsDirectory}" Width="100"/>
+          <GridViewColumn Header="Tipo" DisplayMemberBinding="{Binding Type}" Width="100"/>
           <GridViewColumn Header="Tamaño (bytes)" DisplayMemberBinding="{Binding Length}" Width="150"/>
         </GridView></ListView.View>
       </ListView>
