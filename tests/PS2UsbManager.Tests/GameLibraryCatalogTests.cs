@@ -65,7 +65,7 @@ namespace PS2UsbManager.Tests
         {
             public GameLibraryEntry Create(string folder, string name, string id, string status)
             {
-                return (GameLibraryEntry)typeof(GameLibraryEntry).GetConstructor(System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, Type.EmptyTypes, null).Invoke(null);
+                return new GameLibraryEntry(folder, name, id, String.Empty, 123, status, String.Empty, Path.Combine(folder, name));
             }
         }
     }
