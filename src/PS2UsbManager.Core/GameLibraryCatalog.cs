@@ -16,6 +16,8 @@ namespace PS2UsbManager.Core
         public string Status { get; internal set; }
         public string Details { get; internal set; }
 
+        public GameLibraryEntry() { }
+
         public GameLibraryEntry(string folder, string fileName, string gameId, string volumeLabel, long length, string status, string details, string fullPath)
         {
             Folder = folder; FileName = fileName; GameId = gameId; VolumeLabel = volumeLabel; Length = length; Status = status; Details = details; FullPath = fullPath;
