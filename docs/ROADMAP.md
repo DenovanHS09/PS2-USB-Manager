@@ -22,7 +22,7 @@
 - [x] Inventario físico USB y asociación de volúmenes mediante WMI (solo lectura).
 - [x] Diagnóstico inicial de estructura OPL en modo de solo lectura.
 - [ ] Búsqueda, filtros, metadatos y carátulas opcionales.
-- [ ] Exportación e informes de diagnóstico.
+- [x] Exportación CSV de informes de diagnóstico OPL.
 - [ ] Copias de seguridad y restauración verificadas.
 
 ## Etapa 3 — Herramientas avanzadas

@@ -14,6 +14,7 @@ namespace PS2UsbManager.Desktop
         private Iso9660FileSystem _fileSystem;
         private string _currentDirectory = String.Empty;
         private string _imagePath;
+        private OplDiagnosticReport _lastOplReport;
 
         public MainWindow()
         {
@@ -118,11 +119,15 @@ namespace PS2UsbManager.Desktop
                 return;
             }
 
+            _lastOplReport = null;
+            ExportOplReportButton.IsEnabled = false;
             OplSummaryText.Text = "Analizando estructura OPL…";
             OplDiagnosticList.ItemsSource = null;
             try
             {
                 OplDiagnosticReport report = await Task.Run(() => new OplUsbLayoutInspector().Inspect(root));
+                _lastOplReport = report;
+                ExportOplReportButton.IsEnabled = true;
                 OplDiagnosticList.ItemsSource = report.Items;
                 OplSummaryText.Text = report.Summary + " · Solo lectura.";
                 StatusText.Text = "Diagnóstico OPL completado. No se modificó ningún archivo.";
@@ -131,6 +136,22 @@ namespace PS2UsbManager.Desktop
             {
                 OplSummaryText.Text = "No se pudo completar el diagnóstico: " + ex.Message;
                 StatusText.Text = "Diagnóstico OPL fallido. No se modificó ningún archivo.";
+            }
+        }
+
+        private void ExportOplReport_Click(object sender, RoutedEventArgs e)
+        {
+            if (_lastOplReport == null) return;
+            var dialog = new SaveFileDialog { FileName = "diagnostico-opl.csv", Filter = "Informe CSV (*.csv)|*.csv", DefaultExt = ".csv", AddExtension = true, OverwritePrompt = true };
+            if (dialog.ShowDialog() != true) return;
+            try
+            {
+                File.WriteAllText(dialog.FileName, OplDiagnosticReportExporter.ToCsv(_lastOplReport), new System.Text.UTF8Encoding(true));
+                StatusText.Text = "Informe CSV guardado: " + dialog.FileName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, ex.Message, "Error al exportar informe", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
         }
 
