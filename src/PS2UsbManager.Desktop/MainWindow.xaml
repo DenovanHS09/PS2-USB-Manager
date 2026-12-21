@@ -70,7 +70,7 @@
           <TextBlock Grid.Row="0" Text="Selecciona la raíz de la unidad USB o de la carpeta OPL. El análisis no modifica archivos." Foreground="#AAB8C8" TextWrapping="Wrap" Margin="0,0,0,10"/>
           <DockPanel Grid.Row="1" Margin="0,0,0,12">
             <Button DockPanel.Dock="Right" Content="Examinar…" Click="BrowseOplRoot_Click" Padding="14,9" Background="#344457" Foreground="#F2F5F8" BorderThickness="0" Margin="8,0,0,0"/>
-            <Button DockPanel.Dock="Right" Content="Analizar estructura" Click="InspectOpl_Click" Padding="14,9" Background="#24C6D9" Foreground="#101923" BorderThickness="0"/>
+            <Button DockPanel.Dock="Right" x:Name="ExportOplReportButton" Content="Exportar informe CSV…" Click="ExportOplReport_Click" Padding="14,9" Background="#7867F5" Foreground="White" BorderThickness="0" Margin="8,0,0,0" IsEnabled="False"/><Button DockPanel.Dock="Right" Content="Analizar estructura" Click="InspectOpl_Click" Padding="14,9" Background="#24C6D9" Foreground="#101923" BorderThickness="0"/>
             <TextBox x:Name="OplRootText" VerticalContentAlignment="Center" Padding="8,5" Background="#182330" Foreground="#F2F5F8" BorderBrush="#344457" Text=""/>
           </DockPanel>
           <Border Grid.Row="2" Background="#182330" CornerRadius="8" Padding="8">
